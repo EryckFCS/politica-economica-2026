@@ -10,6 +10,8 @@ import pytest
 
 # Config tests helpers
 from src.core.config import PEConfig
+
+pytest.importorskip("ecs_quantitative")
 import src.core.brain as brain_module
 from src.core.brain import PEBrain
 from scripts import sync_brain

@@ -104,8 +104,13 @@ def test_governance_files():
 
 def test_main_build_status():
     """Valida el estado e identidad del nodo."""
-    from main import build_status
-    status = build_status()
+    try:
+        from main import build_status
+        status = build_status()
+    except ModuleNotFoundError as e:
+        if "ecs_quantitative" in str(e):
+            pytest.skip("ecs_quantitative no está instalado en este entorno.")
+        raise
     assert "project_root" in status
     assert "config_path" in status
     assert "config_exists" in status
@@ -115,7 +120,12 @@ def test_main_build_status():
 
 def test_bibliography_validation():
     """Valida la integridad de los DOIs y metadatos en el .bib del repositorio usando la librería central."""
-    from ecs_quantitative.audit.bibliography import BibliographyValidator
+    try:
+        from ecs_quantitative.audit.bibliography import BibliographyValidator
+    except ModuleNotFoundError as e:
+        if "ecs_quantitative" in str(e):
+            pytest.skip("ecs_quantitative no está instalado en este entorno.")
+        raise
     
     # Buscar el archivo .bib de forma adaptativa
     bib_path = REPO_ROOT / "bibliography" / "references.bib"

@@ -4,18 +4,22 @@ from typing import Any
 
 
 def build_status(config: Any | None = None, brain: Any | None = None) -> dict[str, Any]:
-    if config is None:
-        from src.core.config import settings as config
+    resolved_config = config
+    if resolved_config is None:
+        from src.core.config import settings
+        resolved_config = settings
+    if resolved_config is None:
+        raise RuntimeError("Configuration settings unavailable")
 
     if brain is None:
         from src.core.brain import brain as brain
 
-    rag_collection = getattr(config, "rag_collection", "economic_policy")
+    rag_collection = getattr(resolved_config, "rag_collection", "economic_policy")
 
     return {
-        "project_root": str(config.root_path),
-        "config_path": str(config.config_path),
-        "config_exists": config.config_path.exists(),
+        "project_root": str(resolved_config.root_path),
+        "config_path": str(resolved_config.config_path),
+        "config_exists": resolved_config.config_path.exists(),
         "rag_collection": rag_collection,
         "rag_available": getattr(brain, "memory", None) is not None,
     }

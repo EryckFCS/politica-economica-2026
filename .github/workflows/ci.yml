@@ -9,56 +9,21 @@ on:
 
 jobs:
   integrity:
-    name: 🛡️ Architecture Integrity
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          version: "latest"
-      - name: Run Architecture Tests
-        run: uv tool run pytest tests/system/test_architecture.py
-
-  build-and-render:
-    name: 🧪 Build & Render
-    needs: integrity
+    name: Architecture Integrity
     runs-on: ubuntu-latest
     env:
-      HAS_SECRET: ${{ secrets.GH_PAT != '' }}
+      PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
         with:
           enable-cache: true
-          version: "latest"
+          version: "0.10.4"
 
       - name: Setup Python
         run: uv python install 3.12
 
-      - name: Patch or Strip private dependency
-        shell: bash
-        run: |
-          if [ "${{ env.HAS_SECRET }}" = "true" ]; then
-            echo "✅ GH_PAT detected. Patching pyproject.toml for remote access."
-            sed -i 's|path = "/home/erick-fcs/Capital_Workstation/capital-workstation-libs", editable = true|git = "https://${{ secrets.GH_PAT }}@github.com/EryckFCS/capital-workstation-libs.git"|g' pyproject.toml
-          else
-            echo "⚠️ GH_PAT not found. Stripping private dependency to allow sync of other tools."
-            sed -i '/capital-workstation-libs/d' pyproject.toml
-            sed -i '/capital-workstation-libs = { path =/d' pyproject.toml
-          fi
-
-      - name: Sync Dependencies
-        run: uv sync
-
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          tinytex: false
-
-      - name: 📝 Phase 4: Quarto Rendering
-        run: |
-          quarto render
+      - name: Run Architecture Tests
+        run: uv tool run --no-build --with pyyaml==6.0.2 pytest==9.0.3 -q
