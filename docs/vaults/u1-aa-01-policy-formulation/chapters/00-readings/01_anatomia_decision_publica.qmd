@@ -4,7 +4,7 @@ subtitle: "Control de Lectura - Unidad 1"
 author: "Erick Fabricio Condoy Seraquive"
 date: "2026-04-21"
 lang: es-ES
-bibliography: /home/erick-fcs/Documentos/universidad/07_Ciclo/septimo_ciclo/economic_policy/references.bib
+bibliography: ../../../../writing/references.bib
 format:
   html:
     toc: true

@@ -4,7 +4,7 @@ project:
 format:
   pdf:
     pdf-engine: lualatex
-    template: /home/erick-fcs/Capital_Workstation/capital-workstation-libs/src/ecs_quantitative/reporting/templates/academic_task.tex
+    template: D:/01_Quant/Capital_Workstation/capital-workstation-libs/src/ecs_quantitative/reporting/templates/academic_task.tex
     citeproc: false
     keep-tex: true
     # IMPORTANTE: No activar 'lang: es' aquí para evitar colisiones de babel.
