@@ -1,0 +1,557 @@
+% --- INSTITUTIONAL TEMPLATE FED v7.4.9 ---
+% Estándar de Reporteo APA 7 (Babel-Free)
+\documentclass[12pt,es-ES]{article}
+
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{indentfirst} 
+\usepackage{caption}
+\usepackage{floatrow} 
+
+% Forzar estilos de caption antes de cualquier carga
+\floatsetup[figure]{capposition=top}
+\floatsetup[table]{capposition=top}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{threeparttable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{mathptmx} 
+\usepackage[T1]{fontenc}
+\usepackage{setspace} 
+\usepackage{ragged2e} 
+\usepackage{titlesec}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do\.\do\_\do\?\do\=\do\&\do\%}
+\usepackage[hidelinks,breaklinks]{hyperref}
+
+% --- Pandoc Compatibility Block (Iron Clad) ---
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{framed}
+
+% --- Code Highlighting (Pandoc Standard) ---
+\AtBeginDocument{
+  \definecolor{shadecolor}{RGB}{248,248,248}
+}
+
+% Compatibilidad Pandoc 3.x
+\ifdefined\pandocbounded\else
+  \newcommand{\pandocbounded}[1]{#1}
+\fi
+
+% --- Pandoc Citeproc (CSL) compatibility ---
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.27cm} 
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newcommand{\citeproctext}{} 
+\newcommand{\citeprocitem}[2]{\item} 
+\newenvironment{CSLReferences}[2] 
+ {\begin{list}{}{
+  \setlength{\leftmargin}{\cslhangindent}
+  \setlength{\parsep}{0pt}
+  \setlength{\itemsep}{6pt}
+  \ifodd #1
+   \setlength{\leftmargin}{\leftmargin + \csllabelwidth}
+   \setlength{\itemindent}{-\csllabelwidth}
+  \fi
+  }
+  \renewcommand{\bibitem}[2][]{\item} % Elimina los corchetes [ ]
+ }
+ {\end{list}}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\makeatletter
+\@ifundefined{paragraph}{\newcounter{paragraph}}{}
+\@ifundefined{subparagraph}{\newcounter{subparagraph}}{}
+\makeatother
+
+% Solución al error 'No counter none defined' en longtable
+\makeatletter
+\newcounter{none}
+\@ifpackageloaded{caption}{
+  \DeclareCaptionType{none}
+  \captionsetup[none]{name=Tabla}
+}{}
+\makeatother
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- Macros Institucionales ---
+\newcommand{\fuente}[1]{
+  \vspace{4pt}
+  \begin{flushleft}
+    \small
+    \textit{Nota.} #1
+  \end{flushleft}
+}
+
+% --- Localización Manual Determinista (Sin Babel) ---
+\AtBeginDocument{
+  \renewcommand{\tablename}{Tabla}
+  \renewcommand{\figurename}{Figura}
+  \renewcommand{\contentsname}{Índice}
+  \renewcommand{\listtablename}{Índice de Tablas}
+  \renewcommand{\listfigurename}{Índice de Figuras}
+  \renewcommand{\abstractname}{Resumen}
+  \renewcommand{\refname}{Referencias}
+  
+  \RaggedRight
+  \setlength{\parindent}{1.27cm}
+  \setlength{\parskip}{0pt}
+}
+
+\DeclareCaptionLabelSeparator{newline}{\\ \vspace{2pt}}
+\captionsetup{
+  position=top,
+  justification=RaggedRight,
+  singlelinecheck=false,
+  labelfont=bf,
+  textfont=it,
+  labelsep=newline,
+  font=small,
+  skip=10pt
+}
+\captionsetup[figure]{name=Figura}
+\captionsetup[table]{name=Tabla}
+
+% Márgenes APA 7
+\geometry{
+  a4paper,
+  margin=25.4mm,
+  headheight=15mm
+}
+
+% --- Encabezados ---
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\includegraphics[height=1.2cm]{\logoUNL}}
+\fancyhead[R]{\includegraphics[height=1.2cm]{\logoECONOMIA}}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\thepage}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\includegraphics[height=1.2cm]{\logoUNL}}
+  \fancyhead[R]{\includegraphics[height=1.2cm]{\logoECONOMIA}}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- Títulos ---
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{1em}{}
+\titleformat{\paragraph}{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+\titlespacing*{\paragraph}{0pt}{12pt}{6pt}
+
+\newenvironment{referenciasAPA}{
+  \setlength{\parindent}{-1.27cm}
+  \setlength{\leftskip}{1.27cm}
+  \setlength{\parskip}{6pt}
+}{\par}
+
+\makeatletter\@ifpackageloaded{caption}{}{\usepackage{caption}}\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}\makeatother\makeatletter\makeatother\makeatletter\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}\makeatother
+
+\begin{document}
+
+\begin{center}
+    {\bfseries \Large UNIVERSIDAD NACIONAL DE LOJA}\\[0.3cm]
+    {\bfseries \large FACULTAD JURÍDICA, SOCIAL Y
+ADMINISTRATIVA}\\[0.2cm]
+    {\bfseries CARRERA DE ECONOMÍA}\\[1.5cm]
+    
+    {\bfseries \large POLÍTICA ECONÓMICA}\\[1cm]
+    
+    {\bfseries \Large }\\[1.5cm]
+\end{center}
+
+\begin{center}
+    \setstretch{1.1}
+                        Erick Fabricio Condoy Seraquive \\
+                \vspace{0.5cm}
+    Econ. Maria Gabriela Moreno Hurtado \\ 
+    
+\end{center}
+
+\vspace{1cm}
+
+\doublespacing
+\setlength{\parindent}{1.27cm}
+
+\section{Introducción}\label{introducciuxf3n}
+
+\emph{Análisis basado en: Cuadrado Roura (2014), Capítulo 4: ``La
+elaboración de la política económica''.}
+
+La política económica se desenvuelve en un ecosistema donde la técnica,
+la presión social y el poder institucional convergen. Según
+@cuadrado2014politica, la ``anatomía'' de este proceso se divide en tres
+ámbitos fundamentales que determinan la viabilidad y el éxito de
+cualquier medida.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Los Tres Ámbitos del Ecosistema
+Político-Económico}\label{los-tres-uxe1mbitos-del-ecosistema-poluxedtico-econuxf3mico}
+
+A continuación, se profundiza en cada ámbito con su definición teórica y
+su aplicación práctica en la realidad ecuatoriana.
+
+\subsection{1. Ámbito de Generación de
+Opciones}\label{uxe1mbito-de-generaciuxf3n-de-opciones}
+
+\textbf{Definición:} Es el nivel técnico-administrativo donde se
+identifican los problemas económicos y se diseñan las alternativas de
+solución. Aquí predomina el conocimiento experto y el análisis de datos.
+- \textbf{Actores}: Técnicos ministeriales, asesores, consultores, Banco
+Central.
+
+\begin{quote}
+{[}!TIP{]} \textbf{Caso Ecuador:} El equipo técnico del
+\textbf{Ministerio de Economía y Finanzas (MEF)} diseñando la Proforma
+Presupuestaria General del Estado.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{¿Por qué? (Causa):} Porque el país presenta un déficit fiscal
+  recurrente y requiere una asignación eficiente de recursos limitados.
+\item
+  \textbf{¿Para qué? (Objetivo):} Para establecer el techo de gasto,
+  asegurar el financiamiento y cumplir con las metas macroeconómicas
+  (ej. metas de inflación y crecimiento).
+\end{itemize}
+\end{quote}
+
+\subsection{2. Ámbito de Proyección de
+Influencias}\label{uxe1mbito-de-proyecciuxf3n-de-influencias}
+
+\textbf{Definición:} Es el nivel social y de intermediación donde los
+grupos de interés (lobbies) intentan sesgar las opciones generadas hacia
+sus propios beneficios. Es el ámbito de la presión y la negociación
+extra-institucional. - \textbf{Actores}: Sindicatos, cámaras
+empresariales, movimientos sociales, organismos internacionales.
+
+\begin{quote}
+{[}!IMPORTANT{]} \textbf{Caso Ecuador:} La \textbf{CONAIE} y las
+\textbf{Cámaras de la Producción} frente a la focalización de subsidios
+a los combustibles.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{¿Por qué? (Causa):} Por el conflicto distributivo; la subida
+  de precios afecta el costo de vida (CONAIE) pero la permanencia del
+  subsidio genera distorsiones fiscales (Cámaras).
+\item
+  \textbf{¿Para qué? (Objetivo):} Para forzar al gobierno a modificar el
+  diseño original de la política, buscando proteger el poder adquisitivo
+  (social) o mejorar la competitividad estatal (empresarial).
+\end{itemize}
+\end{quote}
+
+\subsection{3. Ámbito de Decisión}\label{uxe1mbito-de-decisiuxf3n}
+
+\textbf{Definición:} Es el nivel institucional donde se ejerce la
+autoridad soberana para elegir una de las opciones y convertirla en
+norma legal. Es donde reside la responsabilidad política final. -
+\textbf{Actores}: El Presidente de la República (Ejecutivo) y la
+Asamblea Nacional (Legislativo).
+
+\begin{quote}
+{[}!CAUTION{]} \textbf{Caso Ecuador:} La aprobación de la \textbf{Ley
+para Enfrentar el Conflicto Armado Interno} (Alza del IVA al 15\%).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{¿Por qué? (Causa):} Potestad constitucional del Ejecutivo para
+  enviar proyectos urgentes y del Parlamento para aprobarlos o
+  modificarlos.
+\item
+  \textbf{¿Para qué? (Objetivo):} Para institucionalizar el recaudo
+  tributario necesario, dotando de legalidad y obligatoriedad a la
+  medida para financiar la seguridad.
+\end{itemize}
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Representación Visual del
+Ecosistema}\label{representaciuxf3n-visual-del-ecosistema}
+
+\includegraphics[width=7.05in,height=6.28in]{01_anatomia_decision_publica_files/figure-latex/mermaid-figure-1.png}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Expansión Teórica: Por qué fallan las políticas en
+Ecuador}\label{expansiuxf3n-teuxf3rica-por-quuxe9-fallan-las-poluxedticas-en-ecuador}
+
+Más allá de la estructura formal, @cuadrado2014politica introduce
+conceptos de la \textbf{Teoría de la Elección Pública (Public Choice)}
+que explican las ineficiencias del sector público ecuatoriano.
+
+\subsection{1. El Ciclo Político Económico y la Ignorancia
+Racional}\label{el-ciclo-poluxedtico-econuxf3mico-y-la-ignorancia-racional}
+
+La teoría sugiere que los políticos maximizan votos y los votantes
+practican una ``ignorancia racional'' (el costo de informarse es mayor
+al beneficio percibido de un solo voto). - \textbf{En Ecuador:} Esto se
+observa en el incremento del gasto corriente y la inauguración de obras
+superficiales meses antes de las elecciones, postergando reformas
+estructurales (ej. eliminación de subsidios) para no perder popularidad.
+
+\subsection{2. La Burocracia y la Búsqueda de Rentas
+(Rent-seeking)}\label{la-burocracia-y-la-buxfasqueda-de-rentas-rent-seeking}
+
+William Niskanen postula que los burócratas buscan maximizar el
+presupuesto de sus departamentos para ganar prestigio y poder, no
+necesariamente para optimizar el servicio. - \textbf{Búsqueda de Rentas
+en EC:} Lobby de sectores empresariales para obtener aranceles
+protectores, usando el Estado para obtener beneficios sin mejorar la
+productividad.
+
+\subsection{3. Fallos del Mercado vs.~Fallos del Estado en
+Ecuador}\label{fallos-del-mercado-vs.-fallos-del-estado-en-ecuador}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo de Fallo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Concepto Teórico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Manifestación en Ecuador
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Mercado} & Externalidades Negativas & Contaminación minera y
+petrolera en la Amazonía. \\
+\textbf{Estado} & Internalidades & Agencias que priorizan su
+supervivencia (gasto en consultorías). \\
+\textbf{Mercado} & Monopolios Naturales & Deficiencias crónicas en la
+distribución eléctrica. \\
+\textbf{Estado} & Ignorancia Racional & Votantes que eligen candidatos
+basándose en promesas sin respaldo fiscal. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{El Sistema de Asesoramiento Económico: ¿Técnica o
+Política?}\label{el-sistema-de-asesoramiento-econuxf3mico-tuxe9cnica-o-poluxedtica}
+
+El asesoramiento económico en Ecuador enfrenta una brecha
+técnica-política: el asesor recomienda ``medios'' eficientes, pero el
+político elige basado en ``fines'' electorales.
+
+\subsubsection{El Abismo de
+Información}\label{el-abismo-de-informaciuxf3n}
+
+El decisor político sufre de \textbf{asimetría de información}; depende
+del técnico pero lo ignora si los datos impactan su capital político.
+
+\includegraphics[width=14.96in,height=3.26in]{01_anatomia_decision_publica_files/figure-latex/mermaid-figure-2.png}
+
+\begin{quote}
+{[}!IMPORTANT{]} El éxito de la política económica depende de que el
+asesoramiento técnico sea vinculante y no solo un accesorio de
+legitimación para decisiones ya tomadas.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{El Viaje Temporal de la Política Económica: Las 6
+Fases}\label{el-viaje-temporal-de-la-poluxedtica-econuxf3mica-las-6-fases}
+
+Más allá de los ámbitos, la decisión pública recorre un camino
+cronológico. @cuadrado2014politica define seis etapas críticas. A
+continuación, se aplican al caso de la \textbf{Estrategia de Seguridad
+Nacional frente a la Inacción Bilateral de Colombia}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fase
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción Teórica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Aplicación: Seguridad y Narcotráfico (Fricción con Colombia)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1. Reconocimiento} & Detección de síntomas y brechas entre la
+realidad y el objetivo. & Detección de un aumento crítico en los niveles
+de violencia y control narcocriminal en la frontera norte, exacerbado
+por el vacío de control en el lado colombiano. \\
+\textbf{2. Análisis} & Diagnóstico técnico y estimación de efectos. &
+Evaluación técnica sobre el costo de la defensa interna. Se analiza el
+riesgo de sostener una guerra contra el terrorismo de forma unilateral y
+sin inteligencia compartida efectiva. \\
+\textbf{3. Diseño} & Elaboración de medidas y selección de instrumentos.
+& Declaración de \textbf{Conflicto Armado Interno} y diseño del
+\textbf{Plan Fénix}. Se eligen instrumentos de movilización militar y
+financiamiento de guerra (unilaterales). \\
+\textbf{4. Consultas} & Dialogo con actores afectados y organismos. &
+Ecuador solicita apoyo logístico y operativo a Colombia; sin embargo, se
+detecta que \textbf{Colombia no apoya el enfoque de militarización},
+generando un obstáculo en la cooperación regional. \\
+\textbf{5. Discusión} & Legitimación política de la medida elegida. & La
+Asamblea Nacional y el Gabinete discuten la necesidad de recaudar fondos
+propios para la seguridad, asumiendo que no habrá apoyo logístico
+significativo del vecino. \\
+\textbf{6. Ejecución} & Implementación operativa y control. & Despliegue
+masivo de las \textbf{FF.AA. en la frontera norte} para taponar los
+flujos criminales que Colombia no controla, asumiendo el costo total de
+la vigilancia fronteriza. \\
+\end{longtable}
+}
+
+\begin{quote}
+{[}!CAUTION{]} El viaje temporal se vuelve más complejo cuando falla la
+fase de \textbf{Consultas Internacionales}, obligando al Estado a
+retroceder al \textbf{Diseño} de medidas de financiamiento interno (ej.
+impuestos a la seguridad).
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Dimensiones Adicionales de la Elaboración
+Operativa}\label{dimensiones-adicionales-de-la-elaboraciuxf3n-operativa}
+
+Para completar el análisis del Capítulo 4 de @cuadrado2014politica, es
+imperativo abordar los factores técnicos que condicionan la efectividad
+de la política en Ecuador.
+
+\subsection{1. Los Retardos (Lags) de la Política
+Económica}\label{los-retardos-lags-de-la-poluxedtica-econuxf3mica}
+
+Una de las mayores frustraciones sociales es que los resultados
+económicos no son inmediatos. Esto se debe a los \textbf{retardos}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Retardo Interno (Reconocimiento + Acción)}: Tiempo que tarda
+  el Estado en admitir un problema (ej. caída de reserva internacional)
+  y aprobar una ley. En Ecuador, la polarización legislativa suele
+  extender este retardo meses.
+\item
+  \textbf{Retardo Externo (Efectividad)}: Tiempo que tarda la medida en
+  impactar la economía real. Ej.: Un recorte de tasas de interés tarda
+  de 6 a 18 meses en dinamizar el consumo.
+\end{itemize}
+
+\subsection{2. Los Actores Complementarios e
+Internacionales}\label{los-actores-complementarios-e-internacionales}
+
+Aunque el Ejecutivo y Legislativo deciden, existen ``actores sombra''
+con peso determinante: * \textbf{Organismos Internacionales (FMI, Banco
+Mundial, BID)}: Actúan en el \textbf{Ámbito de Generación de Opciones}.
+Mediante ``cartas de intención'', pre-diseñan las medidas de ajuste que
+Ecuador debe adoptar para acceder a crédito. * \textbf{Partidos
+Políticos}: Actúan como filtros en la fase de \textbf{Discusión
+Parlamentaria}, subordinando la racionalidad económica a la
+supervivencia electoral.
+
+\subsection{3. El Problema de la Coordinación e
+Interdependencia}\label{el-problema-de-la-coordinaciuxf3n-e-interdependencia}
+
+La política económica no es un silo único. En Ecuador existe un
+conflicto constante de coordinación: * \textbf{Coordinación Vertical}:
+Tensiones entre el Gobierno Central y los \textbf{GADs} por el reparto
+de recursos (Modelo de Equidad Territorial). * \textbf{Coordinación
+Horizontal}: Fricciones entre la política fiscal (Gasto del MEF) y la
+política monetaria/financiera (Liquidez del BCE), especialmente en
+dolarización donde el BCE tiene margen limitado.
+
+\subsection{4. Tipología del Asesoramiento
+Económico}\label{tipologuxeda-del-asesoramiento-econuxf3mico}
+
+Cuadrado Roura distingue entre el papel del economista según su rol: *
+\textbf{Asesor Interno}: Técnicos de carrera en el MEF o SENPLADES
+(Saber pragmático). * \textbf{Asesor Externo}: Académicos y think tanks
+que aportan visiones de largo plazo (Saber teórico), pero que suelen ser
+ignorados en emergencias fiscales.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Conclusiones Generales}\label{conclusiones-generales}
+
+El análisis exhaustivo del Capítulo 4 de Cuadrado Roura adaptado al
+Ecuador revela que la Política Económica es un proceso profundamente
+humano y político. La ``Anatomía'' no es solo una estructura de 6 fases
+y 3 ámbitos, sino una lucha constante contra los \textbf{retardos
+temporales}, la falta de \textbf{coordinación institucional} y la
+presión de \textbf{actores internacionales}. Comprender estos mecanismos
+es vital para cualquier economista que busque diseñar soluciones viables
+en el entorno de dolarización y fragilidad fiscal del país.
+
+\section{Referencias}\label{referencias}
+
+\protect\phantomsection\label{refs}
+
+\end{document}

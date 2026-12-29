@@ -14,6 +14,6 @@
 	],
 	"settings": {
 		"python.languageServer": "Pylance",
-		"quarto.path": "/usr/local/bin/quarto"
+		"quarto.path": "C:\\Program Files\\Quarto\\bin\\quarto.exe"
 	}
 }
